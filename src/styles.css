@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f172a;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-white: #0b1220;
+  --color-slate-50: #111827;
+  --color-slate-100: #1f2937;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #cbd5e1;
+  --color-slate-600: #d1d5db;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #f1f5f9;
+  --color-slate-900: #f8fafc;
+  --color-blue-50: #172554;
+  --color-blue-100: #1e3a8a;
+  --color-blue-600: #60a5fa;
+  --color-blue-700: #93c5fd;
+  --color-indigo-50: #1e1b4b;
+  --color-indigo-600: #a5b4fc;
+  --color-emerald-50: #052e25;
+  --color-emerald-200: #065f46;
+  --color-emerald-600: #34d399;
+  --color-emerald-700: #6ee7b7;
+  --color-amber-50: #451a03;
+  --color-amber-200: #92400e;
+  --color-amber-500: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+  --color-red-50: #450a0a;
+  --color-red-200: #991b1b;
+  --color-red-600: #fca5a5;
+}
+
+html[data-theme="dark"] body {
+  background: #0b1220;
+}
+
+html[data-theme="dark"] .bg-blue-600 {
+  background-color: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 920px;
+  min-height: 640px;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  color: #1d4ed8;
+  background: #dbeafe;
+}

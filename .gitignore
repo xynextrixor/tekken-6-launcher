@@ -1,0 +1,17 @@
+node_modules/
+out/
+release/
+dist/
+coverage/
+
+*.iso
+*.cso
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.blockmap
+Thumbs.db
+.DS_Store

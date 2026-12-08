@@ -1,0 +1,83 @@
+{
+  "name": "tekken-6-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Tekken 6 Launcher contributors",
+  "description": "A dedicated Windows desktop launcher for Tekken 6 PSP.",
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc -b",
+    "test": "node --experimental-strip-types --test electron/services/config-manager.test.ts electron/services/iso-manager.test.ts electron/services/emulator-manager.test.ts electron/services/game-status-manager.test.ts",
+    "preview": "electron-vite preview",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:win:dir": "npm run build && electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^3.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "zustand": "^5.0.2"
+  },
+  "allowScripts": {
+    "electron@45.6.1": true
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.11",
+    "tar": "^8.1.5"
+  },
+  "build": {
+    "appId": "com.tekken6launcher.desktop",
+    "productName": "Tekken 6 Launcher",
+    "executableName": "Tekken6Launcher",
+    "copyright": "Copyright © 2026 Tekken 6 Launcher contributors",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Tekken6Launcher-Setup.exe",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tekken 6 Launcher",
+      "include": "build/installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
