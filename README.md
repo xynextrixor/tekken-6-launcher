@@ -4,6 +4,9 @@ A dedicated Windows desktop launcher for the PSP version of Tekken 6. The app us
 
 For an in-depth explanation of the application architecture and its startup, ISO import, configuration, and launch flows, see [How the Launcher Works](docs/architecture.md).
 
+
+
+
 ## Requirements
 
 - Node.js 22.12+
